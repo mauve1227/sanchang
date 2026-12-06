@@ -11,6 +11,9 @@
 
 纯静态，无框架、无 CDN、无后端。克隆下来双击 `index.html` 就能用，断网也能跑。
 
+- **线上版**：<https://mauve1227.github.io/sanchang/>
+- **仓库**：<https://github.com/mauve1227/sanchang>
+
 ---
 
 ## 为什么做这个
