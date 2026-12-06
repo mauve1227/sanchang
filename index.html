@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三餐有谱 · 手头有什么做什么，一顿配齐三样</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <span class="logo"></span>
+    <span>三餐有谱</span>
+  </div>
+  <div class="top-right">
+    <span class="count">已选 <b id="cnt">0</b> 样</span>
+    <button class="ghost" id="sample">看示例</button>
+    <button class="ghost" id="clear">清空</button>
+  </div>
+</header>
+
+<section class="hero">
+  <h1>三餐有谱</h1>
+  <p class="lede">手头有什么做什么，一顿配齐主食、蛋白、蔬菜</p>
+  <p>点一下你冰箱里现在有的东西。油盐酱醋已经替你勾好了——下面会分三档告诉你：<b>现在就能做的</b>、<b>差一样就能做的</b>，以及缺的那一样能拿什么顶。</p>
+  <p class="sub">第三个标签「安全」讲的是另一件事：哪些食材必须做熟、哪些药不能配着吃、哪些流传很广的「相克」其实是假的。</p>
+</section>
+
+<nav class="tabs">
+  <button class="tab on" data-tab="fridge">按冰箱找</button>
+  <button class="tab" data-tab="all">全部菜谱</button>
+  <button class="tab" data-tab="safety">安全</button>
+</nav>
+
+<main class="wrap" id="view-fridge">
+  <aside class="side">
+    <div class="timebar">
+      <span class="tb-label">我有多少时间</span>
+      <div class="tb-opts">
+        <button class="tb on" data-t="0">不限</button>
+        <button class="tb" data-t="15">15 分</button>
+        <button class="tb" data-t="30">30 分</button>
+        <button class="tb" data-t="60">1 小时</button>
+      </div>
+    </div>
+    <div class="timebar">
+      <span class="tb-label">几个人吃</span>
+      <div class="stepper">
+        <button class="pstep" data-d="-1" aria-label="减少">−</button>
+        <span class="pv"><b id="pnum">2</b> 人</span>
+        <button class="pstep" data-d="1" aria-label="增加">＋</button>
+      </div>
+    </div>
+    <div id="cats" class="cats"></div>
+  </aside>
+
+  <section class="results">
+    <div id="summary" class="summary"></div>
+    <div id="meal" class="meal" hidden></div>
+    <div id="out" class="out"></div>
+  </section>
+</main>
+
+<main class="wrap single" id="view-all" hidden>
+  <div class="searchbox">
+    <input id="q" type="search" placeholder="搜菜名、食材、标签，比如「番茄」「快手」「下饭」" autocomplete="off">
+    <span class="hint" id="qhint"></span>
+  </div>
+  <div id="alllist" class="out"></div>
+</main>
+
+<main class="wrap single" id="view-safety" hidden>
+  <div class="slead">
+    <h2>先说一句不客气的话</h2>
+    <p><b>「食物相克」作为一个整体概念，是假的。</b>1935 年郑集做过 14 组所谓相克食物的人体试食试验，受试者全部正常；2018 年央视 3·15 也专门辟过谣。谁要是在菜谱站里给你贴一张「相克表」，那不是谨慎，是把谣言包装成知识。</p>
+    <p>但确实有四类事会让人真的进医院，而且它们<b>都不是「两样东西一起吃」</b>：没做熟、药和食物打架、某些人不能吃、过敏。下面按这四类分开列。</p>
+  </div>
+
+  <section class="sblock">
+    <div class="sblock-h"><span class="sdot high"></span><h3>一、必须做熟，否则真会中毒</h3><span class="snum" id="nCook"></span></div>
+    <p class="sdesc">急性食物中毒里最常见的一类，几乎全是「没熟」而不是「搭配错了」。</p>
+    <div id="cookList" class="scards"></div>
+  </section>
+
+  <section class="sblock">
+    <div class="sblock-h"><span class="sdot high"></span><h3>二、药和食物打架</h3><span class="snum" id="nDrug"></span></div>
+    <p class="sdesc">这才是真正意义上的「相克」，而且后果比任何一条谣言都重。正在吃这些药的人，做饭前看一眼。</p>
+    <div id="drugList" class="dlist"></div>
+  </section>
+
+  <section class="sblock">
+    <div class="sblock-h"><span class="sdot mid"></span><h3>三、某些人不能吃</h3><span class="snum"></span></div>
+    <p class="sdesc">勾一下你的情况，菜谱卡片上会直接标出要避开的那几道。</p>
+    <div id="groupBtns" class="gbts"></div>
+    <div id="groupNote" class="gnote"></div>
+    <p class="sdesc sub">过敏也一样——勾上才会标，不勾不啰嗦。生抽、豆瓣酱都算大豆制品，真过敏的人几乎每道菜都得看一眼。</p>
+    <div id="algBtns" class="gbts alg"></div>
+  </section>
+
+  <section class="sblock">
+    <div class="sblock-h"><span class="sdot ok"></span><h3>四、这些「相克」是假的</h3><span class="snum" id="nMyth"></span></div>
+    <p class="sdesc">流传最广的六条，逐条说清楚为什么不对。有几条是「半真」——问题从来不在搭配，在做法。</p>
+    <div id="mythList" class="mlist"></div>
+  </section>
+
+  <div class="sdisclaimer">
+    <b>这不是医疗建议。</b>上面的内容整理自公开的食品安全资料和药品说明书，用来提醒，不用来替代判断。正在服药的、有慢性病的、怀孕的，具体吃什么要问医生或药师——尤其是华法林这类治疗窗窄的药，饮食变动后要复查指标。
+  </div>
+</main>
+
+<footer>
+  <p><span id="ftTotal">88</span> 道家常菜 · 111 种食材 · 41 条替代规则 · 9 类必须做熟 · 6 条药物同食 · 全部在浏览器里算，不联网也能用</p>
+  <p class="tiny">替代比例来自烹饪常识（黄油含脂 82%、10 毫升生抽约 1.5 克盐），不是精确配方。安全提示只覆盖常见情况，不替代包装上的说明和医生的判断。</p>
+</footer>
+
+<script src="data/ingredients.js"></script>
+<script src="data/recipes.js"></script>
+<script src="data/subs.js"></script>
+<script src="data/safety.js"></script>
+<script src="data/nutrition.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/safety.js"></script>
+<script src="js/nutrition.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
