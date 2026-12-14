@@ -60,6 +60,7 @@ b { font-weight: 650; }
   font-weight: 650;
   font-size: 15px;
   letter-spacing: .02em;
+  white-space: nowrap;
 }
 
 .logo {
@@ -114,6 +115,39 @@ b { font-weight: 650; }
 .ghost:hover {
   border-color: var(--red);
   color: var(--red);
+}
+
+/* 顶部「GitHub 仓库」入口：一键跳到仓库的说明页，看源码和制作说明 */
+.ghlink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color .18s, color .18s, background .18s;
+}
+
+.ghlink:hover {
+  border-color: var(--red);
+  color: var(--red);
+  background: var(--red-soft);
+}
+
+.ghlink:hover .arw {
+  transform: translate(1px, -1px);
+}
+
+.arw {
+  font-size: 11px;
+  opacity: .9;
+  transition: transform .18s;
 }
 
 /* ---------------- 首屏 ---------------- */
@@ -722,6 +756,30 @@ footer {
 
 footer p { margin: 0 0 5px; }
 
+/* 页脚那条跳转仓库的说明链接 */
+.ghline {
+  margin: 0 0 14px !important;
+  padding-bottom: 13px;
+  border-bottom: 1px dashed var(--line);
+}
+
+.ghline a {
+  display: inline-block;
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--ink-2);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color .18s, border-color .18s;
+}
+
+.ghline a b { color: var(--red); font-weight: 650; }
+
+.ghline a:hover {
+  color: var(--red);
+  border-bottom-color: var(--red);
+}
+
 .tiny {
   font-size: 11.5px;
   color: var(--faint);
@@ -1105,8 +1163,12 @@ footer p { margin: 0 0 5px; }
 /* ---------------- 窄屏 ---------------- */
 
 @media (max-width: 880px) {
-  .top { padding: 0 16px; height: 54px; }
+  .top { padding: 0 14px; height: 54px; }
   .count { display: none; }
+  /* 顶部多了一个仓库入口，手机上收紧间距，避免挤到一起 */
+  .top-right { gap: 7px; }
+  .ghost { font-size: 12.5px; padding: 4px 9px; white-space: nowrap; }
+  .ghlink { font-size: 12.5px; padding: 5px 9px; }
   .hero { padding: 30px 18px 18px; }
   .hero h1 { font-size: 25px; }
   .hero p { font-size: 14.5px; }
@@ -1133,4 +1195,13 @@ footer p { margin: 0 0 5px; }
   footer { padding: 22px 18px 36px; }
   .searchbox { flex-direction: column; align-items: stretch; gap: 6px; }
   .hint { text-align: right; }
+}
+
+/* 320px 级窄屏：顶部四项挤不下会各自换行，缩小字号保住一行 */
+@media (max-width: 380px) {
+  .top { padding: 0 10px; }
+  .brand { font-size: 13.5px; gap: 7px; }
+  .top-right { gap: 5px; }
+  .ghost { font-size: 12px; padding: 4px 7px; }
+  .ghlink { font-size: 12px; padding: 4px 8px; gap: 3px; }
 }
